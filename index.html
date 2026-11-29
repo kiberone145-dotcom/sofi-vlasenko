@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для самой лучшей мамы ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #fff0f5, #ffe1e9, #fff8ee);
+    color: #793d50;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.flower {
+    font-size: 80px;
+    animation: float 3s infinite ease-in-out;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 70px);
+    margin: 20px;
+    color: #c64f79;
+}
+
+.subtitle {
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+button {
+    border: none;
+    background: #e9799c;
+    color: white;
+    padding: 18px 35px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px #e7a1b9;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #d65b84;
+}
+
+.card {
+    background: rgba(255,255,255,0.65);
+    padding: 35px;
+    border-radius: 25px;
+    max-width: 700px;
+    margin: 30px auto;
+    box-shadow: 0 10px 40px #e9b5c6;
+    line-height: 1.8;
+    font-size: 20px;
+}
+
+#surprise {
+    display: none;
+    padding: 30px;
+    animation: appear 1s;
+}
+
+footer {
+    padding: 30px;
+    color: #b66c87;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: rise 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <div class="flower">🌷</div>
+
+    <h1>Для самой лучшей мамы</h1>
+
+    <p class="subtitle">
+        Ты — самое тёплое и прекрасное, что есть в моей жизни ❤️
+    </p>
+
+    <button onclick="openSurprise()">
+        Открыть моё поздравление 💌
+    </button>
+
+    <div id="surprise">
+        <div class="card">
+            <h2>Мамочка, я тебя люблю! ❤️</h2>
+            <br>
+            Спасибо тебе за твою заботу, доброту, терпение
+            и за то, что ты всегда рядом.
+
+            <br><br>
+
+            Спасибо за каждую улыбку, за каждое объятие,
+            за поддержку и за то, что делаешь мой мир лучше.
+
+            <br><br>
+
+            Ты самый дорогой человек для меня.
+            Я хочу, чтобы ты всегда улыбалась,
+            никогда не грустила и была самой счастливой!
+
+            <br><br>
+
+            <b>Ты самая лучшая мама на свете! 🌸</b>
+
+            <br><br>
+
+            Я тебя очень сильно люблю! 💗
+        </div>
+
+        <div style="font-size:60px">💐💖🌷</div>
+    </div>
+</section>
+
+<footer>
+    Сделано с любовью ❤️ специально для мамы
+</footer>
+
+<script>
+function openSurprise() {
+    document.getElementById("surprise").style.display = "block";
+    document.getElementById("surprise").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️", "💗", "💕", "🌸", "💖"][Math.floor(Math.random() * 5)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 25 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
